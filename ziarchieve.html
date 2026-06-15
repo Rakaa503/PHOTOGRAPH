@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ziarchieve Photography</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+/* ─── TOKENS ─────────────────────────────────────────────────────────── */
+:root {
+  --white: #ffffff;
+  --off-white: #f8f9f8;
+  --emerald: #16a34a;
+  --emerald-light: #22c55e;
+  --emerald-dim: #dcfce7;
+  --emerald-dark: #15803d;
+  --black: #0a0a0a;
+  --ink: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --glass-bg: rgba(255,255,255,0.72);
+  --glass-border: rgba(255,255,255,0.45);
+  --card-bg: #ffffff;
+  --card-shadow: 0 4px 32px rgba(0,0,0,0.07);
+  --card-hover-shadow: 0 16px 64px rgba(22,163,74,0.15);
+  --section-bg: #f8f9f8;
+  --hero-overlay: linear-gradient(135deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.3) 100%);
+  --font: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"] {
+  --white: #0a0a0a;
+  --off-white: #111827;
+  --black: #f9fafb;
+  --ink: #f3f4f6;
+  --muted: #9ca3af;
+  --line: #1f2937;
+  --glass-bg: rgba(17,24,39,0.82);
+  --glass-border: rgba(255,255,255,0.08);
+  --card-bg: #111827;
+  --card-shadow: 0 4px 32px rgba(0,0,0,0.35);
+  --card-hover-shadow: 0 16px 64px rgba(22,163,74,0.22);
+  --section-bg: #111827;
+  --hero-overlay: linear-gradient(135deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.45) 100%);
+  --emerald-dim: #052e16;
+}
+
+/* ─── RESET ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font);
+  background: var(--white);
+  color: var(--ink);
+  transition: background var(--transition), color var(--transition);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { font-family: var(--font); cursor: pointer; border: none; outline: none; }
+input, textarea { font-family: var(--font); }
+
+/* ─── SCROLLBAR ──────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--off-white); }
+::-webkit-scrollbar-thumb { background: var(--emerald); border-radius: 99px; }
+
+/* ─── NAVBAR ─────────────────────────────────────────────────────────── */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 0 5%;
+  height: 72px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--glass-border);
+  transition: background var(--transition), border-color var(--transition);
+}
+#navbar.scrolled {
+  box-shadow: 0 2px 40px rgba(0,0,0,0.08);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 12px;
+  font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.nav-logo-img {
+  width: 38px; height: 38px; border-radius: 10px; object-fit: cover;
+  background: var(--emerald);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.nav-logo-img img { width: 100%; height: 100%; object-fit: cover; }
+.nav-logo-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 1rem; font-weight: 900; letter-spacing: 0.05em;
+}
+.nav-links {
+  display: flex; align-items: center; gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.85rem; font-weight: 500; color: var(--muted);
+  letter-spacing: 0.01em;
+  transition: color var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+  background: var(--emerald);
+  border-radius: 99px;
+  transition: width var(--transition);
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover::after { width: 100%; }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.btn-dark-toggle {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--off-white);
+  border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  transition: background var(--transition), border-color var(--transition);
+}
+.btn-dark-toggle:hover { background: var(--emerald-dim); border-color: var(--emerald); }
+.btn-admin-toggle {
+  padding: 9px 20px; border-radius: 99px;
+  background: var(--emerald);
+  color: #fff; font-size: 0.8rem; font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.btn-admin-toggle:hover {
+  background: var(--emerald-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(22,163,74,0.35);
+}
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  width: 40px; height: 40px; align-items: center; justify-content: center;
+  background: none; border: none; cursor: pointer;
+}
+.hamburger span {
+  width: 22px; height: 2px; background: var(--ink);
+  border-radius: 2px; transition: all var(--transition);
+}
+
+/* ─── MOBILE NAV ─────────────────────────────────────────────────────── */
+#mobile-nav {
+  display: none;
+  position: fixed; top: 72px; left: 0; right: 0; z-index: 999;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--line);
+  padding: 20px 5% 24px;
+  flex-direction: column; gap: 8px;
+  animation: slideDown 0.25s ease;
+}
+#mobile-nav.open { display: flex; }
+#mobile-nav a {
+  padding: 12px 0; font-size: 1rem; font-weight: 500; color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+@keyframes slideDown { from { opacity:0; transform: translateY(-8px); } to { opacity:1; transform:none; } }
+
+/* ─── HERO ───────────────────────────────────────────────────────────── */
+#hero {
+  position: relative; min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+#hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: var(--ink) url('') center/cover no-repeat;
+  transition: opacity 0.8s ease;
+}
+#hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--hero-overlay);
+}
+.hero-default-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 60% 40%, rgba(22,163,74,0.18) 0%, transparent 70%),
+    linear-gradient(135deg, #0a0a0a 0%, #111827 60%, #052e16 100%);
+}
+.hero-content {
+  position: relative; z-index: 1;
+  text-align: center; padding: 0 20px;
+  max-width: 800px;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(22,163,74,0.15);
+  border: 1px solid rgba(22,163,74,0.35);
+  border-radius: 99px;
+  padding: 6px 18px;
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--emerald-light);
+  margin-bottom: 32px;
+  backdrop-filter: blur(8px);
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--emerald-light);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+.hero-title {
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: #fff;
+  margin-bottom: 24px;
+}
+.hero-title .accent { color: var(--emerald-light); }
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 300;
+  color: rgba(255,255,255,0.72);
+  letter-spacing: 0.02em;
+  margin-bottom: 48px;
+  line-height: 1.6;
+}
+.hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  padding: 16px 36px; border-radius: 99px;
+  background: var(--emerald);
+  color: #fff; font-size: 0.9rem; font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: all var(--transition);
+  box-shadow: 0 8px 32px rgba(22,163,74,0.35);
+}
+.btn-primary:hover {
+  background: var(--emerald-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(22,163,74,0.45);
+}
+.btn-secondary {
+  padding: 16px 36px; border-radius: 99px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  backdrop-filter: blur(12px);
+  color: #fff; font-size: 0.9rem; font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: all var(--transition);
+}
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translateY(-2px);
+}
+.hero-scroll-hint {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  z-index: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.5); font-size: 0.7rem; letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: fadeInUp 1.5s ease 1.5s both;
+}
+.scroll-line {
+  width: 1px; height: 48px;
+  background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.4));
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0%,100% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); }
+}
+@keyframes fadeInUp { from { opacity:0; transform: translateX(-50%) translateY(20px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
+
+/* ─── SECTION COMMON ─────────────────────────────────────────────────── */
+.section { padding: 100px 5%; }
+.section-alt { background: var(--section-bg); }
+.section-header { text-align: center; margin-bottom: 64px; }
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--emerald); margin-bottom: 16px;
+}
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800; letter-spacing: -0.03em;
+  color: var(--ink); line-height: 1.15;
+  margin-bottom: 16px;
+}
+.section-desc {
+  font-size: 1rem; font-weight: 400; color: var(--muted);
+  max-width: 520px; margin: 0 auto; line-height: 1.75;
+}
+
+/* ─── STATS BAR ──────────────────────────────────────────────────────── */
+#stats-bar {
+  padding: 36px 5%;
+  background: var(--emerald);
+  display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;
+}
+.stat-item { text-align: center; color: #fff; }
+.stat-num {
+  font-size: 2.2rem; font-weight: 800; letter-spacing: -0.04em;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.75rem; font-weight: 500; opacity: 0.8;
+  letter-spacing: 0.06em; text-transform: uppercase; margin-top: 4px;
+}
+
+/* ─── SEARCH ─────────────────────────────────────────────────────────── */
+.search-wrap {
+  max-width: 520px; margin: 0 auto 56px;
+  position: relative;
+}
+.search-wrap input {
+  width: 100%; padding: 16px 56px 16px 24px;
+  border-radius: 99px;
+  border: 2px solid var(--line);
+  background: var(--card-bg);
+  color: var(--ink);
+  font-size: 0.9rem; font-weight: 400;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.search-wrap input:focus {
+  border-color: var(--emerald);
+  box-shadow: 0 0 0 4px rgba(22,163,74,0.1);
+}
+.search-wrap input::placeholder { color: var(--muted); }
+.search-icon {
+  position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+  color: var(--muted); pointer-events: none; font-size: 1rem;
+}
+
+/* ─── GALLERY MASONRY ────────────────────────────────────────────────── */
+#gallery-grid {
+  columns: 3; column-gap: 20px;
+  max-width: 1400px; margin: 0 auto;
+}
+.gallery-card {
+  break-inside: avoid;
+  margin-bottom: 20px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+  position: relative;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.gallery-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: var(--card-hover-shadow);
+}
+.gallery-card:hover .card-overlay { opacity: 1; }
+.card-img-wrap { position: relative; overflow: hidden; }
+.card-img-wrap img {
+  width: 100%; display: block;
+  transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.gallery-card:hover .card-img-wrap img { transform: scale(1.06); }
+.card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 60%, transparent 100%);
+  opacity: 0;
+  transition: opacity var(--transition);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 24px;
+}
+.card-overlay-actions {
+  display: flex; gap: 8px;
+}
+.overlay-btn {
+  padding: 8px 16px; border-radius: 99px;
+  font-size: 0.75rem; font-weight: 600;
+  transition: all 0.2s;
+}
+.overlay-btn-wa {
+  background: #25d366; color: #fff;
+  border: none;
+}
+.overlay-btn-wa:hover { background: #1ebe5d; transform: scale(1.04); }
+.overlay-btn-zoom {
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.35);
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+.overlay-btn-zoom:hover { background: rgba(255,255,255,0.35); }
+.card-body {
+  padding: 18px 20px 16px;
+}
+.card-title {
+  font-size: 0.9rem; font-weight: 600; color: var(--ink);
+  margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.card-price {
+  font-size: 0.8rem; color: var(--emerald); font-weight: 700;
+}
+.card-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 10px;
+}
+.like-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 1rem; color: var(--muted);
+  display: flex; align-items: center; gap: 4px;
+  transition: color var(--transition);
+  font-family: var(--font);
+  font-size: 0.8rem;
+}
+.like-btn.liked { color: #ef4444; }
+.like-btn:hover { color: #ef4444; }
+.no-results {
+  text-align: center; padding: 80px 20px;
+  color: var(--muted); font-size: 1rem;
+  grid-column: 1/-1;
+}
+
+/* ─── ADMIN PANEL ────────────────────────────────────────────────────── */
+#admin {
+  padding: 100px 5%;
+  background: var(--off-white);
+}
+#admin-panel-content {
+  max-width: 800px; margin: 0 auto;
+}
+.admin-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 48px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--line);
+}
+.admin-section-title {
+  font-size: 1rem; font-weight: 700; color: var(--ink);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 8px;
+}
+.admin-section-title::before {
+  content: '';
+  width: 4px; height: 18px; border-radius: 2px;
+  background: var(--emerald); display: block;
+}
+.upload-area {
+  border: 2px dashed var(--line);
+  border-radius: var(--radius-sm);
+  padding: 36px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+  position: relative;
+}
+.upload-area:hover, .upload-area.dragover {
+  border-color: var(--emerald);
+  background: var(--emerald-dim);
+}
+.upload-area input[type="file"] {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer;
+}
+.upload-icon { font-size: 2rem; margin-bottom: 10px; }
+.upload-label {
+  font-size: 0.9rem; font-weight: 500; color: var(--muted);
+}
+.upload-label span { color: var(--emerald); font-weight: 600; }
+.upload-hint { font-size: 0.75rem; color: var(--muted); margin-top: 6px; }
+.form-divider {
+  height: 1px; background: var(--line);
+  margin: 36px 0;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group label {
+  font-size: 0.78rem; font-weight: 600; color: var(--muted);
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.form-group input {
+  padding: 14px 18px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--off-white);
+  color: var(--ink);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color var(--transition);
+}
+.form-group input:focus { border-color: var(--emerald); }
+.admin-photo-preview {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;
+}
+.preview-thumb {
+  width: 72px; height: 72px; border-radius: 10px;
+  object-fit: cover; border: 2px solid var(--line);
+}
+.btn-submit {
+  width: 100%; padding: 16px;
+  background: var(--emerald); color: #fff;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem; font-weight: 700;
+  letter-spacing: 0.01em;
+  margin-top: 24px;
+  transition: all var(--transition);
+  box-shadow: 0 4px 20px rgba(22,163,74,0.25);
+}
+.btn-submit:hover {
+  background: var(--emerald-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(22,163,74,0.4);
+}
+.logo-preview-wrap {
+  display: flex; align-items: center; gap: 16px; margin-top: 16px;
+}
+.logo-preview-circle {
+  width: 64px; height: 64px; border-radius: 14px;
+  overflow: hidden; background: var(--emerald-dim);
+  border: 2px solid var(--emerald);
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-preview-circle img { width: 100%; height: 100%; object-fit: cover; }
+.logo-preview-text { font-size: 0.85rem; color: var(--muted); }
+.logo-preview-text strong { color: var(--ink); display: block; font-size: 0.95rem; }
+
+/* ─── MANAGE TABLE ───────────────────────────────────────────────────── */
+.manage-list { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+.manage-item {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--off-white);
+  transition: border-color var(--transition);
+}
+.manage-item:hover { border-color: var(--emerald); }
+.manage-thumb {
+  width: 52px; height: 52px; border-radius: 8px;
+  object-fit: cover; flex-shrink: 0;
+  background: var(--line);
+}
+.manage-info { flex: 1; min-width: 0; }
+.manage-name {
+  font-size: 0.88rem; font-weight: 600; color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.manage-price { font-size: 0.78rem; color: var(--emerald); font-weight: 600; }
+.manage-actions { display: flex; gap: 8px; }
+.btn-edit, .btn-delete {
+  padding: 7px 14px; border-radius: 8px;
+  font-size: 0.75rem; font-weight: 600;
+}
+.btn-edit {
+  background: var(--emerald-dim); color: var(--emerald);
+  border: 1px solid rgba(22,163,74,0.2);
+  transition: all 0.2s;
+}
+.btn-edit:hover { background: var(--emerald); color: #fff; }
+.btn-delete {
+  background: #fef2f2; color: #ef4444;
+  border: 1px solid rgba(239,68,68,0.2);
+  transition: all 0.2s;
+}
+.btn-delete:hover { background: #ef4444; color: #fff; }
+
+/* ─── ABOUT ──────────────────────────────────────────────────────────── */
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+  max-width: 1200px; margin: 0 auto;
+}
+.about-visual {
+  position: relative;
+}
+.about-img-main {
+  width: 100%; aspect-ratio: 4/5; border-radius: var(--radius);
+  object-fit: cover;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.12);
+}
+.about-img-placeholder {
+  width: 100%; aspect-ratio: 4/5; border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--emerald-dim) 0%, rgba(22,163,74,0.06) 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; color: var(--emerald);
+  font-size: 3rem;
+  border: 2px solid var(--emerald-dim);
+}
+.about-img-placeholder p {
+  font-size: 0.85rem; font-weight: 500; color: var(--muted); font-size: 0.85rem;
+}
+.about-badge {
+  position: absolute; bottom: 32px; right: -20px;
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 18px 24px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+  border: 1px solid var(--line);
+}
+.about-badge-num {
+  font-size: 2rem; font-weight: 900; color: var(--emerald); line-height: 1;
+}
+.about-badge-label { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+.about-body { padding: 20px 0; }
+.about-body .section-eyebrow { text-align: left; display: block; }
+.about-body .section-title { text-align: left; }
+.about-body p {
+  font-size: 0.97rem; color: var(--muted); line-height: 1.85; margin-bottom: 20px;
+}
+.about-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+.about-features li {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 0.88rem; font-weight: 500; color: var(--ink);
+}
+.about-features li::before {
+  content: '✓';
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--emerald); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* ─── ORDER SECTION ──────────────────────────────────────────────────── */
+#order { background: var(--ink); }
+#order .section-eyebrow { color: var(--emerald-light); }
+#order .section-title { color: #fff; }
+#order .section-desc { color: rgba(255,255,255,0.6); }
+.order-steps {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 32px; max-width: 900px; margin: 0 auto 56px;
+}
+.order-step {
+  text-align: center; padding: 36px 24px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius);
+  transition: background var(--transition), border-color var(--transition);
+}
+.order-step:hover {
+  background: rgba(22,163,74,0.1);
+  border-color: rgba(22,163,74,0.3);
+}
+.step-num {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em;
+  color: var(--emerald-light); margin-bottom: 16px; text-transform: uppercase;
+}
+.step-icon { font-size: 2rem; margin-bottom: 12px; }
+.step-title {
+  font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 8px;
+}
+.step-desc { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+.order-cta { text-align: center; }
+.btn-wa {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 18px 40px; border-radius: 99px;
+  background: #25d366; color: #fff;
+  font-size: 1rem; font-weight: 700;
+  transition: all var(--transition);
+  box-shadow: 0 8px 32px rgba(37,211,102,0.35);
+}
+.btn-wa:hover {
+  background: #1ebe5d;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 48px rgba(37,211,102,0.45);
+}
+.btn-wa svg { width: 22px; height: 22px; }
+
+/* ─── CONTACT ────────────────────────────────────────────────────────── */
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: start;
+  max-width: 900px; margin: 0 auto;
+}
+.contact-info { display: flex; flex-direction: column; gap: 28px; }
+.contact-item { display: flex; gap: 16px; align-items: flex-start; }
+.contact-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--emerald-dim);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+.contact-item-label {
+  font-size: 0.72rem; font-weight: 700; color: var(--muted);
+  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px;
+}
+.contact-item-value {
+  font-size: 0.92rem; font-weight: 500; color: var(--ink);
+}
+.contact-social {
+  display: flex; gap: 12px; margin-top: 32px;
+}
+.social-btn {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--off-white);
+  border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  transition: all var(--transition);
+}
+.social-btn:hover {
+  background: var(--emerald); border-color: var(--emerald);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(22,163,74,0.3);
+}
+.contact-form-note {
+  background: var(--emerald-dim);
+  border: 1px solid rgba(22,163,74,0.2);
+  border-radius: var(--radius-sm);
+  padding: 28px;
+}
+.contact-form-note h4 {
+  font-size: 0.95rem; font-weight: 700; color: var(--emerald-dark);
+  margin-bottom: 8px;
+}
+.contact-form-note p {
+  font-size: 0.85rem; color: var(--muted); line-height: 1.7;
+}
+
+/* ─── FOOTER ─────────────────────────────────────────────────────────── */
+footer {
+  background: var(--black);
+  padding: 60px 5% 32px;
+}
+.footer-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 40px; flex-wrap: wrap;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 32px;
+}
+.footer-brand { max-width: 300px; }
+.footer-logo {
+  font-size: 1.3rem; font-weight: 900; letter-spacing: -0.03em;
+  color: #fff; margin-bottom: 14px;
+}
+.footer-logo span { color: var(--emerald-light); }
+.footer-tagline {
+  font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.7;
+}
+.footer-links { display: flex; gap: 60px; flex-wrap: wrap; }
+.footer-col h5 {
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 16px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul li a {
+  font-size: 0.85rem; color: rgba(255,255,255,0.6);
+  transition: color var(--transition);
+}
+.footer-col ul li a:hover { color: var(--emerald-light); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+.footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+.footer-love { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+.footer-love span { color: #ef4444; }
+
+/* ─── LIGHTBOX ───────────────────────────────────────────────────────── */
+#lightbox {
+  display: none;
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  align-items: center; justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.25s ease;
+}
+#lightbox.open { display: flex; }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+.lightbox-inner {
+  position: relative;
+  max-width: 90vw; max-height: 90vh;
+  display: flex; flex-direction: column; align-items: center;
+}
+#lightbox-img {
+  max-width: 100%; max-height: 75vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 32px 100px rgba(0,0,0,0.5);
+}
+.lightbox-info {
+  margin-top: 20px; text-align: center;
+}
+.lightbox-info h3 {
+  font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 4px;
+}
+.lightbox-info p { font-size: 0.9rem; color: var(--emerald-light); font-weight: 600; }
+.lightbox-close {
+  position: absolute; top: -16px; right: -16px;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff; font-size: 1.2rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.lightbox-close:hover { background: rgba(255,255,255,0.25); }
+.lightbox-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff; font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.lightbox-nav:hover { background: rgba(255,255,255,0.22); }
+#lb-prev { left: -60px; }
+#lb-next { right: -60px; }
+
+/* ─── TOAST ──────────────────────────────────────────────────────────── */
+#toast {
+  position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(20px);
+  z-index: 3000;
+  background: var(--ink); color: #fff;
+  padding: 12px 28px; border-radius: 99px;
+  font-size: 0.85rem; font-weight: 500;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  opacity: 0; pointer-events: none;
+  transition: all 0.3s ease;
+}
+#toast.show {
+  opacity: 1; transform: translateX(-50%) translateY(0);
+}
+
+/* ─── EDIT MODAL ─────────────────────────────────────────────────────── */
+#edit-modal {
+  display: none;
+  position: fixed; inset: 0; z-index: 2500;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  align-items: center; justify-content: center;
+  padding: 20px;
+}
+#edit-modal.open { display: flex; }
+.modal-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 40px; width: 100%; max-width: 480px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.2);
+  border: 1px solid var(--line);
+}
+.modal-title {
+  font-size: 1.15rem; font-weight: 800; color: var(--ink);
+  margin-bottom: 28px;
+}
+.modal-actions { display: flex; gap: 12px; margin-top: 24px; }
+.btn-cancel {
+  flex: 1; padding: 13px;
+  background: var(--off-white); border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem; font-weight: 600; color: var(--muted);
+  transition: all 0.2s;
+}
+.btn-cancel:hover { background: var(--line); }
+.btn-save {
+  flex: 1; padding: 13px;
+  background: var(--emerald); color: #fff;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem; font-weight: 700;
+  transition: all 0.2s;
+}
+.btn-save:hover { background: var(--emerald-dark); }
+
+/* ─── ANIMATIONS ─────────────────────────────────────────────────────── */
+.reveal {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  #gallery-grid { columns: 2; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-badge { right: 0; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .order-steps { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links, .btn-admin-toggle { display: none; }
+  .hamburger { display: flex; }
+  #gallery-grid { columns: 1; }
+  .form-row { grid-template-columns: 1fr; }
+  .admin-card { padding: 28px 20px; }
+  .order-steps { grid-template-columns: 1fr; }
+  .footer-top { flex-direction: column; }
+  .footer-links { gap: 32px; }
+  #lb-prev { left: -16px; }
+  #lb-next { right: -16px; }
+  #stats-bar { gap: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ──────────────────────────────────────────────────────── -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="nav-logo-img" id="nav-logo-display">
+      <div class="nav-logo-placeholder" id="logo-placeholder-text">Z</div>
+    </div>
+    ZIARCHIEVE
+  </div>
+  <ul class="nav-links">
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-dark-toggle" id="dark-toggle" title="Toggle dark mode">🌙</button>
+    <button class="btn-admin-toggle" onclick="toggleAdmin()">Admin Panel</button>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div id="mobile-nav">
+  <a href="#gallery" onclick="closeMobileNav()">Gallery</a>
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#order" onclick="closeMobileNav()">Order</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+  <a href="#admin" onclick="closeMobileNav()">Admin Panel</a>
+</div>
+
+<!-- ── HERO ────────────────────────────────────────────────────────── -->
+<section id="hero">
+  <div id="hero-bg">
+    <div class="hero-default-bg"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Premium Photography Studio</div>
+    <h1 class="hero-title">ZIAR<span class="accent">CHIEVE</span></h1>
+    <p class="hero-sub">Capturing Stories Through Every Frame.</p>
+    <div class="hero-actions">
+      <a href="#gallery" class="btn-primary">Explore Gallery</a>
+      <a href="#order" class="btn-secondary">Order Now</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ── STATS BAR ────────────────────────────────────────────────────── -->
+<div id="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num" id="stat-photos">0</div>
+    <div class="stat-label">Karya Foto</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" id="stat-liked">0</div>
+    <div class="stat-label">Total Likes</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Premium Quality</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">∞</div>
+    <div class="stat-label">Kreativitas</div>
+  </div>
+</div>
+
+<!-- ── GALLERY ──────────────────────────────────────────────────────── -->
+<section class="section" id="gallery">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Featured Work</span>
+    <h2 class="section-title">Gallery Karya</h2>
+    <p class="section-desc">Setiap foto bercerita. Temukan karya terbaik dari Ziarchieve Photography.</p>
+  </div>
+  <div class="search-wrap reveal">
+    <input type="text" id="search-input" placeholder="Cari karya…" oninput="renderGallery()" />
+    <span class="search-icon">🔍</span>
+  </div>
+  <div id="gallery-grid"></div>
+</section>
+
+<!-- ── ADMIN PANEL ──────────────────────────────────────────────────── -->
+<section id="admin" style="display:none;">
+  <div id="admin-panel-content">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Admin</span>
+      <h2 class="section-title">Kelola Konten</h2>
+      <p class="section-desc">Upload, edit, dan kelola seluruh karya fotografi Anda.</p>
+    </div>
+
+    <!-- Logo Upload -->
+    <div class="admin-card reveal" style="margin-bottom: 24px;">
+      <div class="admin-section-title">Upload Logo</div>
+      <div class="upload-area" id="logo-drop">
+        <input type="file" id="logo-input" accept="image/*" onchange="handleLogoUpload(event)" />
+        <div class="upload-icon">🖼</div>
+        <div class="upload-label"><span>Klik untuk upload</span> atau drag & drop</div>
+        <div class="upload-hint">PNG, JPG, SVG hingga 5MB</div>
+      </div>
+      <div class="logo-preview-wrap" id="logo-preview-wrap" style="display:none;">
+        <div class="logo-preview-circle"><img id="logo-preview-img" src="" alt="Logo" /></div>
+        <div class="logo-preview-text"><strong>Logo berhasil diupload</strong>Logo akan tampil di navbar dan footer.</div>
+      </div>
+    </div>
+
+    <!-- Photo Upload -->
+    <div class="admin-card reveal" style="margin-bottom: 24px;">
+      <div class="admin-section-title">Upload Karya Foto</div>
+      <div class="upload-area" id="photo-drop">
+        <input type="file" id="photo-input" accept="image/*" multiple onchange="handlePhotoSelect(event)" />
+        <div class="upload-icon">📷</div>
+        <div class="upload-label"><span>Klik untuk upload</span> banyak foto sekaligus</div>
+        <div class="upload-hint">PNG, JPG, WEBP • Bisa pilih banyak file</div>
+      </div>
+      <div class="admin-photo-preview" id="photo-preview"></div>
+      <div class="form-divider"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Judul Karya</label>
+          <input type="text" id="photo-title" placeholder="e.g. Golden Hour Sunrise" />
+        </div>
+        <div class="form-group">
+          <label>Harga</label>
+          <input type="text" id="photo-price" placeholder="e.g. Rp 150.000" />
+        </div>
+      </div>
+      <button class="btn-submit" onclick="addPhotos()">✦ Tambahkan ke Gallery</button>
+    </div>
+
+    <!-- Manage -->
+    <div class="admin-card reveal">
+      <div class="admin-section-title">Kelola Karya</div>
+      <div class="manage-list" id="manage-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ────────────────────────────────────────────────────────── -->
+<section class="section section-alt" id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-img-placeholder">
+        <span>📸</span>
+        <p>Ziarchieve Photography</p>
+      </div>
+      <div class="about-badge">
+        <div class="about-badge-num">★</div>
+        <div class="about-badge-label">Premium Quality</div>
+      </div>
+    </div>
+    <div class="about-body reveal reveal-delay-1">
+      <span class="section-eyebrow">Tentang Kami</span>
+      <h2 class="section-title">Seni di Balik Setiap Jepretan</h2>
+      <p>Ziarchieve Photography lahir dari kecintaan mendalam terhadap seni visual. Kami percaya bahwa setiap momen memiliki keindahan yang layak diabadikan dengan cara paling autentik dan emosional.</p>
+      <p>Dengan mata yang terlatih dan jiwa yang peka, setiap foto yang kami hasilkan bukan sekadar gambar — melainkan sebuah cerita yang diceritakan melalui cahaya, komposisi, dan waktu.</p>
+      <ul class="about-features">
+        <li>Foto berkualitas premium, siap cetak</li>
+        <li>Berbagai gaya: portrait, landscape, street, editorial</li>
+        <li>Proses editing profesional & detail</li>
+        <li>Pengiriman file digital resolusi tinggi</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── ORDER ────────────────────────────────────────────────────────── -->
+<section class="section" id="order">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Cara Order</span>
+    <h2 class="section-title">Mudah & Cepat</h2>
+    <p class="section-desc">Tiga langkah simpel untuk mendapatkan karya foto impianmu.</p>
+  </div>
+  <div class="order-steps">
+    <div class="order-step reveal">
+      <div class="step-num">Step 01</div>
+      <div class="step-icon">🔍</div>
+      <div class="step-title">Pilih Karya</div>
+      <div class="step-desc">Jelajahi gallery dan pilih foto yang ingin kamu miliki.</div>
+    </div>
+    <div class="order-step reveal reveal-delay-1">
+      <div class="step-num">Step 02</div>
+      <div class="step-icon">💬</div>
+      <div class="step-title">Hubungi via WhatsApp</div>
+      <div class="step-desc">Klik tombol WhatsApp pada foto atau tombol di bawah ini.</div>
+    </div>
+    <div class="order-step reveal reveal-delay-2">
+      <div class="step-num">Step 03</div>
+      <div class="step-icon">✅</div>
+      <div class="step-title">Konfirmasi & Terima</div>
+      <div class="step-desc">Setelah konfirmasi pembayaran, file langsung dikirimkan.</div>
+    </div>
+  </div>
+  <div class="order-cta reveal">
+    <a href="https://wa.me/6289532031974" target="_blank" class="btn-wa">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Order via WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- ── CONTACT ──────────────────────────────────────────────────────── -->
+<section class="section section-alt" id="contact">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Hubungi Kami</span>
+    <h2 class="section-title">Let's Connect</h2>
+    <p class="section-desc">Kami selalu siap membantu dan menjawab pertanyaanmu.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="contact-item">
+        <div class="contact-icon">👤</div>
+        <div>
+          <div class="contact-item-label">Nama</div>
+          <div class="contact-item-value">Ziarchieve</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-item-label">WhatsApp</div>
+          <div class="contact-item-value">
+            <a href="https://wa.me/6289532031974" target="_blank" style="color:var(--emerald);">0895320319745</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value">
+            <a href="mailto:arzuziaaa01@gmail.com" style="color:var(--emerald);">arzuziaaa01@gmail.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📸</div>
+        <div>
+          <div class="contact-item-label">Instagram</div>
+          <div class="contact-item-value">
+            <a href="https://instagram.com/mrzyya_" target="_blank" style="color:var(--emerald);">@mrzyya_</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-social">
+        <a href="https://wa.me/6289532031974" target="_blank" class="social-btn" title="WhatsApp">💬</a>
+        <a href="mailto:arzuziaaa01@gmail.com" class="social-btn" title="Email">✉️</a>
+        <a href="https://instagram.com/mrzyya_" target="_blank" class="social-btn" title="Instagram">📸</a>
+      </div>
+    </div>
+    <div class="contact-form-note reveal reveal-delay-1">
+      <h4>💡 Cara Pesan Foto</h4>
+      <p>Pilih foto yang kamu suka di gallery, klik tombol WhatsApp Order, dan langsung terhubung dengan kami. Kami akan merespons dengan cepat dan membantu proses pemesananmu hingga selesai.</p>
+      <br>
+      <p><strong>Jam Operasional:</strong><br>Senin – Sabtu, 08.00 – 21.00 WIB</p>
+      <br>
+      <a href="https://wa.me/6289532031974" target="_blank" class="btn-wa" style="display:inline-flex;margin-top:4px;font-size:0.85rem;padding:12px 24px;">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chat Sekarang
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">ZIAR<span>CHIEVE</span></div>
+      <p class="footer-tagline">Bisnis penjualan photograph premium. Setiap gambar adalah cerita yang layak untuk dikenang.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h5>Navigasi</h5>
+        <ul>
+          <li><a href="#hero">Beranda</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#order">Order</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Kontak</h5>
+        <ul>
+          <li><a href="https://wa.me/6289532031974" target="_blank">WhatsApp</a></li>
+          <li><a href="mailto:arzuziaaa01@gmail.com">Email</a></li>
+          <li><a href="https://instagram.com/mrzyya_" target="_blank">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Ziarchieve Photography. All rights reserved.</div>
+    <div class="footer-love">Made with <span>♥</span> for visual storytelling</div>
+  </div>
+</footer>
+
+<!-- ── LIGHTBOX ──────────────────────────────────────────────────────── -->
+<div id="lightbox">
+  <div class="lightbox-inner">
+    <button class="lightbox-nav" id="lb-prev" onclick="lbNav(-1)">‹</button>
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightbox-img" src="" alt="" />
+    <div class="lightbox-info">
+      <h3 id="lb-title"></h3>
+      <p id="lb-price"></p>
+    </div>
+    <button class="lightbox-nav" id="lb-next" onclick="lbNav(1)">›</button>
+  </div>
+</div>
+
+<!-- ── EDIT MODAL ────────────────────────────────────────────────────── -->
+<div id="edit-modal">
+  <div class="modal-card">
+    <div class="modal-title">✏️ Edit Karya</div>
+    <input type="hidden" id="edit-id" />
+    <div class="form-group" style="margin-bottom:16px;">
+      <label>Judul Karya</label>
+      <input type="text" id="edit-title" placeholder="Judul foto" />
+    </div>
+    <div class="form-group">
+      <label>Harga</label>
+      <input type="text" id="edit-price" placeholder="e.g. Rp 150.000" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeEditModal()">Batal</button>
+      <button class="btn-save" onclick="saveEdit()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST ──────────────────────────────────────────────────────────── -->
+<div id="toast"></div>
+
+<script>
+// ─── STATE ──────────────────────────────────────────────────────────
+let photos = JSON.parse(localStorage.getItem('zia_photos') || '[]');
+let logoData = localStorage.getItem('zia_logo') || '';
+let darkMode = localStorage.getItem('zia_dark') === 'true';
+let lbIndex = 0;
+let pendingFiles = [];
+
+// ─── INIT ────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  applyDarkMode();
+  applyLogo();
+  renderGallery();
+  renderManage();
+  updateStats();
+  initScrollEffects();
+  initReveal();
+});
+
+// ─── DARK MODE ───────────────────────────────────────────────────────
+function applyDarkMode() {
+  document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
+  document.getElementById('dark-toggle').textContent = darkMode ? '☀️' : '🌙';
+}
+document.getElementById('dark-toggle').addEventListener('click', () => {
+  darkMode = !darkMode;
+  localStorage.setItem('zia_dark', darkMode);
+  applyDarkMode();
+});
+
+// ─── NAVBAR SCROLL ───────────────────────────────────────────────────
+function initScrollEffects() {
+  const nb = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nb.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+}
+
+// ─── MOBILE NAV ──────────────────────────────────────────────────────
+function toggleMobileNav() {
+  document.getElementById('mobile-nav').classList.toggle('open');
+}
+function closeMobileNav() {
+  document.getElementById('mobile-nav').classList.remove('open');
+}
+
+// ─── REVEAL ON SCROLL ────────────────────────────────────────────────
+function initReveal() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+}
+
+// ─── LOGO UPLOAD ─────────────────────────────────────────────────────
+function handleLogoUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    logoData = ev.target.result;
+    localStorage.setItem('zia_logo', logoData);
+    applyLogo();
+    showToast('✓ Logo berhasil diupload');
+  };
+  reader.readAsDataURL(file);
+}
+function applyLogo() {
+  const wrap = document.getElementById('nav-logo-display');
+  const ph = document.getElementById('logo-placeholder-text');
+  const previewWrap = document.getElementById('logo-preview-wrap');
+  const previewImg = document.getElementById('logo-preview-img');
+  if (logoData) {
+    ph.style.display = 'none';
+    let img = wrap.querySelector('img.real-logo');
+    if (!img) { img = document.createElement('img'); img.className = 'real-logo'; img.style.cssText='width:100%;height:100%;object-fit:cover;'; wrap.appendChild(img); }
+    img.src = logoData;
+    previewImg.src = logoData;
+    previewWrap.style.display = 'flex';
+  }
+}
+
+// ─── ADMIN PANEL TOGGLE ───────────────────────────────────────────────
+function toggleAdmin() {
+  const panel = document.getElementById('admin');
+  const isHidden = panel.style.display === 'none' || panel.style.display === '';
+  panel.style.display = isHidden ? 'block' : 'none';
+  if (isHidden) { panel.scrollIntoView({ behavior: 'smooth' }); setTimeout(initReveal, 100); }
+}
+
+// ─── PHOTO SELECT ────────────────────────────────────────────────────
+function handlePhotoSelect(e) {
+  pendingFiles = Array.from(e.target.files);
+  renderPreviews();
+}
+function renderPreviews() {
+  const wrap = document.getElementById('photo-preview');
+  wrap.innerHTML = '';
+  pendingFiles.forEach(f => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = document.createElement('img');
+      img.src = ev.target.result; img.className = 'preview-thumb';
+      wrap.appendChild(img);
+    };
+    reader.readAsDataURL(f);
+  });
+}
+
+// ─── ADD PHOTOS ──────────────────────────────────────────────────────
+function addPhotos() {
+  if (!pendingFiles.length) { showToast('⚠ Pilih foto terlebih dahulu'); return; }
+  const title = document.getElementById('photo-title').value.trim();
+  const price = document.getElementById('photo-price').value.trim();
+  let count = 0;
+  pendingFiles.forEach((file, i) => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const photo = {
+        id: Date.now() + i,
+        src: ev.target.result,
+        title: title || `Karya ${photos.length + 1}`,
+        price: price || 'Hubungi kami',
+        likes: 0,
+        liked: false
+      };
+      photos.push(photo);
+      count++;
+      if (count === pendingFiles.length) {
+        savePhotos();
+        renderGallery();
+        renderManage();
+        updateStats();
+        document.getElementById('photo-title').value = '';
+        document.getElementById('photo-price').value = '';
+        document.getElementById('photo-preview').innerHTML = '';
+        document.getElementById('photo-input').value = '';
+        pendingFiles = [];
+        showToast(`✓ ${count} foto ditambahkan ke gallery`);
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// ─── SAVE ────────────────────────────────────────────────────────────
+function savePhotos() { localStorage.setItem('zia_photos', JSON.stringify(photos)); }
+
+// ─── RENDER GALLERY ──────────────────────────────────────────────────
+function renderGallery() {
+  const grid = document.getElementById('gallery-grid');
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const filtered = photos.filter(p => p.title.toLowerCase().includes(q));
+  grid.innerHTML = '';
+  if (!filtered.length) {
+    const msg = document.createElement('div');
+    msg.className = 'no-results';
+    msg.innerHTML = photos.length ? '🔍 Tidak ada karya yang ditemukan.' : '📷 Belum ada karya. Upload di Admin Panel.';
+    grid.appendChild(msg);
+    return;
+  }
+  filtered.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'gallery-card reveal';
+    card.innerHTML = `
+      <div class="card-img-wrap" onclick="openLightbox(${filtered.indexOf(p)}, filtered)">
+        <img src="${p.src}" alt="${p.title}" loading="lazy" />
+        <div class="card-overlay">
+          <div class="card-overlay-actions">
+            <button class="overlay-btn overlay-btn-wa" onclick="event.stopPropagation();orderWA('${p.title}','${p.price}')">💬 Order</button>
+            <button class="overlay-btn overlay-btn-zoom" onclick="event.stopPropagation();openLightbox(${filtered.indexOf(p)})">⤡ Fullscreen</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">${p.title}</div>
+        <div class="card-meta">
+          <div class="card-price">${p.price}</div>
+          <button class="like-btn ${p.liked ? 'liked' : ''}" onclick="toggleLike(${p.id})" id="like-${p.id}">
+            ${p.liked ? '❤' : '🤍'} ${p.likes}
+          </button>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+  setTimeout(initReveal, 50);
+  // Store current filtered for lightbox
+  window._currentFiltered = filtered;
+}
+
+// ─── LIKE ────────────────────────────────────────────────────────────
+function toggleLike(id) {
+  const p = photos.find(x => x.id === id);
+  if (!p) return;
+  p.liked = !p.liked;
+  p.likes += p.liked ? 1 : -1;
+  savePhotos();
+  renderGallery();
+  updateStats();
+}
+
+// ─── STATS ───────────────────────────────────────────────────────────
+function updateStats() {
+  document.getElementById('stat-photos').textContent = photos.length;
+  document.getElementById('stat-liked').textContent = photos.reduce((a,b) => a + b.likes, 0);
+}
+
+// ─── LIGHTBOX ────────────────────────────────────────────────────────
+function openLightbox(idx) {
+  const src = window._currentFiltered || photos;
+  if (!src.length) return;
+  lbIndex = idx;
+  showLbItem(src);
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function showLbItem(src) {
+  const p = src[lbIndex];
+  document.getElementById('lightbox-img').src = p.src;
+  document.getElementById('lb-title').textContent = p.title;
+  document.getElementById('lb-price').textContent = p.price;
+}
+function lbNav(dir) {
+  const src = window._currentFiltered || photos;
+  lbIndex = (lbIndex + dir + src.length) % src.length;
+  showLbItem(src);
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('lightbox').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('lightbox')) closeLightbox();
+});
+document.addEventListener('keydown', (e) => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') lbNav(-1);
+  if (e.key === 'ArrowRight') lbNav(1);
+});
+
+// ─── WHATSAPP ORDER ──────────────────────────────────────────────────
+function orderWA(title, price) {
+  const msg = `Halo Ziarchieve! Saya ingin memesan foto:\n\n📷 *${title}*\n💰 ${price}\n\nMohon informasi lebih lanjut. Terima kasih!`;
+  window.open(`https://wa.me/6289532031974?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ─── MANAGE ──────────────────────────────────────────────────────────
+function renderManage() {
+  const list = document.getElementById('manage-list');
+  if (!photos.length) {
+    list.innerHTML = '<p style="color:var(--muted);font-size:0.85rem;text-align:center;padding:20px 0;">Belum ada karya.</p>';
+    return;
+  }
+  list.innerHTML = photos.map(p => `
+    <div class="manage-item">
+      <img src="${p.src}" class="manage-thumb" alt="${p.title}" />
+      <div class="manage-info">
+        <div class="manage-name">${p.title}</div>
+        <div class="manage-price">${p.price}</div>
+      </div>
+      <div class="manage-actions">
+        <button class="btn-edit" onclick="openEdit(${p.id})">Edit</button>
+        <button class="btn-delete" onclick="deletePhoto(${p.id})">Hapus</button>
+      </div>
+    </div>`).join('');
+}
+
+function deletePhoto(id) {
+  if (!confirm('Hapus karya ini?')) return;
+  photos = photos.filter(p => p.id !== id);
+  savePhotos();
+  renderGallery();
+  renderManage();
+  updateStats();
+  showToast('🗑 Karya dihapus');
+}
+
+function openEdit(id) {
+  const p = photos.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('edit-id').value = id;
+  document.getElementById('edit-title').value = p.title;
+  document.getElementById('edit-price').value = p.price;
+  document.getElementById('edit-modal').classList.add('open');
+}
+function closeEditModal() {
+  document.getElementById('edit-modal').classList.remove('open');
+}
+function saveEdit() {
+  const id = parseInt(document.getElementById('edit-id').value);
+  const p = photos.find(x => x.id === id);
+  if (!p) return;
+  p.title = document.getElementById('edit-title').value.trim() || p.title;
+  p.price = document.getElementById('edit-price').value.trim() || p.price;
+  savePhotos();
+  renderGallery();
+  renderManage();
+  closeEditModal();
+  showToast('✓ Karya berhasil diupdate');
+}
+
+// ─── TOAST ───────────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ─── DRAG DROP ───────────────────────────────────────────────────────
+['logo-drop', 'photo-drop'].forEach(id => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('dragover'); });
+  el.addEventListener('dragleave', () => el.classList.remove('dragover'));
+  el.addEventListener('drop', e => {
+    e.preventDefault(); el.classList.remove('dragover');
+    const files = e.dataTransfer.files;
+    if (id === 'logo-drop' && files[0]) {
+      handleLogoUpload({ target: { files } });
+    } else if (id === 'photo-drop' && files.length) {
+      pendingFiles = Array.from(files);
+      renderPreviews();
+    }
+  });
+});
+</script>
+</body>
+</html>
